@@ -28,6 +28,7 @@ mkdir -p -- "$HOME/.local/bin"
 
 link_config "$repo_dir/conf.bash/.bashrc" "$HOME/.bashrc"
 link_config "$repo_dir/conf.bash/bin/ccr" "$HOME/.local/bin/ccr"
+link_config "$repo_dir/conf.bash/bin/open-files-by-links" "$HOME/.local/bin/open-files-by-links"
 
 if ((made_backup)); then
   printf 'replaced files saved in: %s\n' "$backup_dir"

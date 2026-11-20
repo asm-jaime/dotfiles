@@ -97,7 +97,7 @@ mouse.
 
 ```sh
 cd ~/dotfiles
-./install-bash.sh      # links ~/.bashrc and ~/.local/bin/ccr
+./install-bash.sh
 ```
 
 ```sh
@@ -112,12 +112,31 @@ live in `~/.claude/projects/<slugged-cwd>/`. Inside Claude Code itself, prefix
 with `!`, as in `!ccr -c`; the editor mode needs its own terminal tab. Needs
 python3, plus `wl-copy`, `xclip` or `xsel` for `-c`.
 
+## Open file references in Vim
+
+`./install-bash.sh` installs `open-files-by-links` on your PATH. Run it from the
+working directory for the files you want to open, or ask your coding assistant
+to run it with the references already in the conversation.
+
+```sh
+open-files-by-links src/app.py:42 src/config.py:18
+rg -n --with-filename 'load_config' | open-files-by-links
+open-files-by-links --root ../other-repo --list app.py:42
+```
+
+The command opens a detached tmux session and prints how to attach. Use
+`--here` for your current terminal or `--list` to preview matches. Absolute paths
+work from any directory. Relative references check the current directory first,
+then the Git root, a launcher's single `target.*` directory symlink when outside
+Git, or the current directory for filename searches. `--root` overrides that
+search root. Run `open-files-by-links --help` for session save and restore options.
+
 ## Layout
 
 - `init.vim` — complete Vim configuration
 - `conf.bash/.bashrc` — complete interactive Bash configuration
 - `install-vim.sh` — safe Bash/Vim linker and Vim package installer
-- `install-bash.sh` — links `~/.bashrc` and the `ccr` helper into `~/.local/bin`
+- `install-bash.sh` — links `~/.bashrc` and Bash helpers into `~/.local/bin`
 - `conf.bash/bin/ccr` — Claude Code response extractor
 - `install-doublecmd.sh` — optional focused Double Commander configurator
 - `install-totalcmd-shortcuts.sh` — focused Total Commander shortcut merger
