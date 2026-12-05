@@ -8,3 +8,7 @@
 logs/
 sessions/
 z_buff/
+
+# Build output of command.v.state.scan.csstate
+conf.bash/bin/command.v.state.scan.csstate/bin/
+conf.bash/bin/command.v.state.scan.csstate/obj/
